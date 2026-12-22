@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLLARIS | Tienda Oficial</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-wrapper">
+    <!-- 1) Cabecera superior -->
+    <header class="glass">
+      <div class="header-inner">
+        <a href="#inicio" onclick="event.preventDefault(); showToast('Volviendo a la web principal...')" class="btn-header glass font-pixel">
+          <span>&lt;</span> web
+        </a>
+
+        <div class="header-right">
+          <button class="icon-btn glass" onclick="openCart()" aria-label="Abrir carrito">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span id="cart-badge" class="cart-badge hidden">0</span>
+          </button>
+
+          <button id="currency-btn" class="currency-btn glass font-pixel" onclick="toggleCurrency()">USD</button>
+
+          <button class="profile-pill" onclick="showToast('Inicia sesión con tu nick de Minecraft')">
+            <div class="avatar-box">
+              <svg viewBox="0 0 8 8" width="100%" height="100%" shape-rendering="crispEdges">
+                <rect width="8" height="8" fill="#c6906d"/>
+                <rect x="0" y="0" width="8" height="2" fill="#462b16"/>
+                <rect x="0" y="2" width="1" height="1" fill="#462b16"/>
+                <rect x="7" y="2" width="1" height="1" fill="#462b16"/>
+                <rect x="1" y="4" width="1" height="1" fill="#ffffff"/>
+                <rect x="2" y="4" width="1" height="1" fill="#3b2678"/>
+                <rect x="5" y="4" width="1" height="1" fill="#3b2678"/>
+                <rect x="6" y="4" width="1" height="1" fill="#ffffff"/>
+                <rect x="3" y="5" width="2" height="1" fill="#8f593b"/>
+                <rect x="2" y="6" width="4" height="1" fill="#5c3621"/>
+                <rect x="2" y="7" width="4" height="1" fill="#70432a"/>
+              </svg>
+            </div>
+            <span>Invitado</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Luces navideñas decorativas -->
+    <div class="garland-wrap" aria-hidden="true">
+      <svg class="garland-wire" viewBox="0 0 600 30" preserveAspectRatio="none">
+        <path d="M0,4 Q75,20 150,4 T300,4 T450,4 T600,4" fill="none" stroke="rgba(220,225,210,0.42)" stroke-width="2"/>
+      </svg>
+      <div class="bulbs-row">
+        <span class="light-bulb bulb-red"></span>
+        <span class="light-bulb bulb-green"></span>
+        <span class="light-bulb bulb-yellow"></span>
+        <span class="light-bulb bulb-orange"></span>
+        <span class="light-bulb bulb-red"></span>
+        <span class="light-bulb bulb-green"></span>
+        <span class="light-bulb bulb-yellow"></span>
+        <span class="light-bulb bulb-orange"></span>
+        <span class="light-bulb bulb-red"></span>
+        <span class="light-bulb bulb-green"></span>
+        <span class="light-bulb bulb-yellow"></span>
+        <span class="light-bulb bulb-orange"></span>
+      </div>
+    </div>
+
+    <!-- 2) Portada de marca y acceso al servidor -->
+    <main>
+      <!-- 3) Emblema SVG pixel-art dorado y plateado SOLLARIS -->
+      <div class="logo-wrap">
+        <svg viewBox="0 0 320 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="shieldMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#48505a"/>
+              <stop offset="50%" stop-color="#2b3036"/>
+              <stop offset="100%" stop-color="#181b1f"/>
+            </linearGradient>
+            <linearGradient id="goldMain" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff07a"/>
+              <stop offset="45%" stop-color="#ffc800"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="starSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="50%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#fde047"/>
+              <stop offset="70%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="hardShadow" x="-10%" y="-10%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#0a0b0e"/>
+            </filter>
+          </defs>
+
+          <g shape-rendering="crispEdges">
+            <path d="M148,18 h24 v12 h16 v12 h28 v12 h32 v20 h16 v88 h-16 v20 h-32 v24 h-28 v16 h-56 v-16 h-28 v-24 h-32 v-20 h-16 v-88 h16 v-20 h32 v-12 h28 v-12 h16 z" fill="#090a0c"/>
+            <path d="M152,24 h16 v12 h16 v12 h28 v12 h28 v16 h16 v80 h-16 v16 h-28 v24 h-28 v16 h-48 v-16 h-28 v-24 h-28 v-16 h-16 v-80 h16 v-16 h28 v-12 h28 v-12 h16 z" fill="url(#shieldMetal)"/>
+            <rect x="64" y="64" width="12" height="52" fill="#090a0c"/>
+            <rect x="68" y="68" width="8" height="44" fill="url(#goldMain)"/>
+            <rect x="244" y="64" width="12" height="52" fill="#090a0c"/>
+            <rect x="244" y="68" width="8" height="44" fill="url(#goldMain)"/>
+            <circle cx="160" cy="96" r="46" fill="none" stroke="#ffc800" stroke-width="5" stroke-dasharray="12 8" opacity="0.85"/>
+          </g>
+
+          <g transform="translate(160, 96)">
+            <polygon points="0,-42 12,-12 42,0 12,12 0,42 -12,12 -42,0 -12,-12" fill="url(#starSilver)" stroke="#0f172a" stroke-width="4" transform="rotate(45)"/>
+            <polygon points="0,-58 14,-16 58,0 14,16 0,58 -14,16 -58,0 -14,-16" fill="url(#starSilver)" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="0" cy="0" r="24" fill="url(#coreGlow)"/>
+            <polygon points="0,-24 7,-7 24,0 7,7 0,24 -7,7 -24,0 -7,-7" fill="#fff07a"/>
+            <polygon points="0,-13 4,-4 13,0 4,4 0,13 -4,4 -13,0 -4,-4" fill="#ffffff"/>
+          </g>
+
+          <g filter="url(#hardShadow)">
+            <text x="160" y="178" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-weight="900" font-size="48" letter-spacing="2" fill="url(#goldMain)" stroke="#090a0c" stroke-width="9" paint-order="stroke fill">SOLLARIS</text>
+          </g>
+
+          <g transform="translate(160, 204)">
+            <polygon points="-98,0 0,-3 98,0 0,3" fill="url(#goldMain)"/>
+            <polygon points="0,-11 11,0 0,11 -11,0" fill="#090a0c"/>
+            <polygon points="0,-8 8,0 0,8 -8,0" fill="url(#goldMain)"/>
+            <polygon points="0,-4 4,0 0,4 -4,0" fill="#fff7b2"/>
+          </g>
+        </svg>
+      </div>
+
+      <section class="hero-copy" aria-label="Bienvenido a Sollaris">
+        <span class="hero-eyebrow">TIENDA OFICIAL DE SOLLARIS</span>
+        <h1>Tu próxima aventura<br><span>empieza aquí.</span></h1>
+        <p>Rangos, comandos, protecciones y llaves disponibles en la tienda.</p>
+      </section>
+
+      <!-- 3) Acceso al servidor -->
+      <button class="ip-card glass-dark" onclick="copyIP()">
+        <div class="play-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" style="margin-left:3px"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="ip-text-col">
+          <span class="ip-address font-pixel">MC.SOLLARIS.NET</span>
+          <div class="ip-status">
+            <span>Haz clic para copiar la IP</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- 4) Comunidad -->
+      <div class="social-row">
+        <a href="#" class="social-btn" onclick="event.preventDefault(); showToast('Abriendo web de SOLLARIS...')" aria-label="Web">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </a>
+        <a href="#" class="social-btn" onclick="event.preventDefault(); showToast('Abriendo TikTok de SOLLARIS...')" aria-label="TikTok">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <a href="#" class="social-btn" onclick="event.preventDefault(); showToast('Abriendo Instagram de SOLLARIS...')" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-btn" onclick="event.preventDefault(); showToast('Abriendo X de SOLLARIS...')" aria-label="X">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" class="social-btn social-whatsapp" onclick="event.preventDefault(); showToast('Uniéndose a WhatsApp...')" aria-label="WhatsApp">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.49 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+        </a>
+        <a href="#" class="social-btn social-discord" onclick="event.preventDefault(); showToast('Abriendo Discord de SOLLARIS...')" aria-label="Discord">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        </a>
+      </div>
+
+      <!-- 5) Búsqueda del catálogo -->
+      <div class="search-box glass-dark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" class="search-input" type="text" placeholder="Buscar paquetes..." oninput="handleSearch(this.value)">
+        <span class="search-kbd">/</span>
+      </div>
+
+      <!-- 6) Catálogo por categorías -->
+      <div class="shop-card">
+        <div class="shop-inner">
+          <div class="shop-heading">
+            <div>
+              <span class="section-kicker">ELIGE TU MEJORA</span>
+              <h2>Explora la tienda</h2>
+            </div>
+            <span class="shop-live-tag">CATÁLOGO DE PRODUCTOS</span>
+          </div>
+          <button class="btn-shop-main font-pixel" onclick="toggleCategoriesPanel()">
+            <span>Empezar a comprar</span>
+            <svg id="shop-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="transition:transform 0.25s"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+
+          <div id="categories-panel" class="categories-panel"></div>
+
+          <div id="packages-container" class="packages-box hidden">
+            <div class="packages-head">
+              <h3 id="packages-title" class="font-pixel" style="font-size:12px;color:var(--gold);text-transform:uppercase;">Paquetes</h3>
+              <button class="packages-close" onclick="clearPackageView()">Cerrar</button>
+            </div>
+            <div id="packages-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7) Código de creador y pie -->
+      <footer>
+        <div class="creator-card glass-dark">
+          <div>
+            <span class="section-kicker">APOYA A TU CREADOR</span>
+            <h3 class="font-pixel" style="font-size:16px;color:var(--gold);margin:5px 0 6px;">Canjeos</h3>
+            <p style="font-size:12px;color:#d1d5db;">¿Llegaste hasta acá por un creador y quieres apoyarlo? Ingresa su código y realiza tus compras.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <input id="creator-code-input" class="creator-input" type="text" placeholder="Código de Creador">
+            <button class="btn-gold font-pixel" onclick="redeemCreatorCode()">CANJEAR</button>
+          </div>
+        </div>
+
+        <div class="footer-copy">
+          <p>© 2026 <strong style="color:#d1d5db">SOLLARIS</strong> Network. Todos los derechos reservados.</p>
+          <p style="margin-top:4px;">No estamos afiliados con Mojang AB.</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 8) Modal del carrito -->
+  <div id="cart-modal" class="modal-backdrop" onclick="if(event.target===this) closeCart()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffb800" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <h2 class="font-pixel" style="font-size:16px;">Tu Carrito</h2>
+        </div>
+        <button class="icon-btn" style="background:rgba(255,255,255,0.06);border:0;" onclick="closeCart()">✕</button>
+      </div>
+      <div id="cart-items" class="modal-body"></div>
+      <div class="modal-foot">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px;">
+          <span style="color:#9ca3af;">Total estimado</span>
+          <span id="cart-total" class="font-pixel" style="font-size:18px;color:var(--gold);">$0.00</span>
+        </div>
+        <button class="btn-shop-main font-pixel" onclick="checkout()">Proceder al pago</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <div class="toast-inner glass-dark">
+      <span style="color:var(--gold);">✓</span>
+      <span id="toast-message">¡IP copiada al portapapeles!</span>
+    </div>
+  </div>
+
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
